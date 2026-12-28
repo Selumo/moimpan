@@ -9,7 +9,7 @@ const preview: Preview = {
     theme: {
       name: "Color Preset",
       description: "tweakcn 공식 오픈소스 컬러 프리셋 (42종)",
-      defaultValue: "modern-minimal",
+      defaultValue: "moimpan",
       toolbar: {
         icon: "paintbrush",
         dynamicTitle: true,
@@ -19,7 +19,7 @@ const preview: Preview = {
     font: {
       name: "Font",
       description: "폰트 프리셋 선택 (8종)",
-      defaultValue: "pretendard",
+      defaultValue: "gmarket-sans",
       toolbar: {
         icon: "document",
         dynamicTitle: true,
@@ -29,7 +29,7 @@ const preview: Preview = {
     mode: {
       name: "Mode",
       description: "라이트 / 다크 모드 전환",
-      defaultValue: "light",
+      defaultValue: "dark",
       toolbar: {
         icon: "mirror",
         dynamicTitle: true,
@@ -42,9 +42,9 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => {
-      const theme = (context.globals.theme as string) || "modern-minimal";
-      const font = (context.globals.font as string) || "pretendard";
-      const mode = (context.globals.mode as string) || "light";
+      const theme = (context.globals.theme as string) || "moimpan";
+      const font = (context.globals.font as string) || "gmarket-sans";
+      const mode = (context.globals.mode as string) || "dark";
 
       React.useEffect(() => {
         const root = document.documentElement;

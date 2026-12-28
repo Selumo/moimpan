@@ -239,6 +239,8 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: var(--font-active);
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 }
 
@@ -292,4 +294,74 @@ html[data-magicui-theme-vt="active"]::view-transition-new(root) {
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+@keyframes countdown-pop {
+  0% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+  35% {
+    transform: scale(0.92);
+    opacity: 1;
+  }
+  65% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+}
+
+.animate-countdown-pop {
+  animation: countdown-pop 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stage-border-flash {
+  0% {
+    opacity: 1;
+    border-width: 14px;
+  }
+  100% {
+    opacity: 0.25;
+    border-width: 6px;
+  }
+}
+
+.animate-stage-border-flash {
+  animation: stage-border-flash 0.65s ease-out forwards;
+}
+
+/* MC 어드민 콘솔 전용 화이트 SaaS 테마 스코프 (html.dark 위에서 독립적으로 라이트 어드민 토큰 적용) */
+.admin-surface {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #09090b;
+  --card: #ffffff;
+  --card-foreground: #09090b;
+  --popover: #ffffff;
+  --popover-foreground: #09090b;
+  --primary: #18181b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #f4f4f5;
+  --accent-foreground: #18181b;
+  --destructive: #ef4444;
+  --destructive-foreground: #fafafa;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #18181b;
+  --sidebar: #f7f8fa;
+  --sidebar-foreground: #27272a;
+  --sidebar-primary: #18181b;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #eceef2;
+  --sidebar-accent-foreground: #09090b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-ring: #18181b;
 }

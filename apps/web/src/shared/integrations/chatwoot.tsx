@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 
 declare global {
@@ -20,6 +21,7 @@ declare global {
         user: { email?: string; name?: string; avatar_url?: string }
       ) => void;
       toggle: (state?: "open" | "close") => void;
+      toggleBubbleVisibility?: (state: "show" | "hide") => void;
       reset: () => void;
     };
   }
@@ -27,13 +29,35 @@ declare global {
 
 /**
  * Chatwoot CS 라이브 채팅 위젯
- * .env에 NEXT_PUBLIC_CHATWOOT_BASE_URL과 NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN을 넣으면 즉시 활성화됩니다.
+ * 어드민 행사 리스트(/rooms)에서만 노출하고,
+ * 홈(/), 프리젠테이션 에디터(/host/star/setup), 라이브 무대(/host/*), 참여자 모바일(/play/*)에서는 완전히 숨깁니다.
  */
 export function ChatwootWidget() {
+  const pathname = usePathname();
   const baseUrl = process.env.NEXT_PUBLIC_CHATWOOT_BASE_URL?.replace(/\/$/, "");
   const websiteToken = process.env.NEXT_PUBLIC_CHATWOOT_WEBSITE_TOKEN;
 
-  if (!baseUrl || !websiteToken) return null;
+  const isAllowedPath = pathname === "/rooms";
+
+  React.useEffect(() => {
+    const syncVisibility = () => {
+      if (window.$chatwoot?.toggleBubbleVisibility) {
+        window.$chatwoot.toggleBubbleVisibility(isAllowedPath ? "show" : "hide");
+      }
+      const nodes = document.querySelectorAll<HTMLElement>(
+        ".woot-widget-bubble, .woot-widget-holder, .woot--bubble-holder"
+      );
+      nodes.forEach((el) => {
+        el.style.display = isAllowedPath ? "" : "none";
+      });
+    };
+
+    syncVisibility();
+    const timer = window.setTimeout(syncVisibility, 400);
+    return () => window.clearTimeout(timer);
+  }, [isAllowedPath, pathname]);
+
+  if (!baseUrl || !websiteToken || !isAllowedPath) return null;
 
   return (
     <Script
@@ -52,7 +76,6 @@ export function ChatwootWidget() {
   );
 }
 
-/** 로그인된 Google 유저 정보를 Chatwoot 상담 세션에 연동 */
 export function identifyChatwootUser(user: {
   id: string;
   email: string;

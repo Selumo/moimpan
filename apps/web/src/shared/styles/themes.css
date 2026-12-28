@@ -4,8 +4,82 @@
    Total: 42 presets (Light & Dark, unmodified official tokens)
    ========================================================================== */
 
-/* ── Modern Minimal (tweakcn) ── */
+/* ── Moimpan Custom Brand Theme (Default :root) ── */
 :root,
+[data-theme="moimpan"] {
+  --background: #f7f3ec;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+  --primary: #ff4f17;
+  --primary-foreground: #ffffff;
+  --secondary: #ede6dc;
+  --secondary-foreground: #292524;
+  --muted: #efeae2;
+  --muted-foreground: #78716c;
+  --accent: #ffe6dc;
+  --accent-foreground: #c2360c;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e4ddd3;
+  --input: #e4ddd3;
+  --ring: #ff4f17;
+  --chart-1: #ff4f17;
+  --chart-2: #f97316;
+  --chart-3: #fb923c;
+  --chart-4: #fdba74;
+  --chart-5: #fed7aa;
+  --radius: 0.75rem;
+  --sidebar: #efeae2;
+  --sidebar-foreground: #1c1917;
+  --sidebar-primary: #ff4f17;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ffe6dc;
+  --sidebar-accent-foreground: #c2360c;
+  --sidebar-border: #e4ddd3;
+  --sidebar-ring: #ff4f17;
+}
+.dark,
+.dark [data-theme="moimpan"],
+[data-theme="moimpan"].dark {
+  --background: #111010;
+  --foreground: #faf7f2;
+  --card: #1b1918;
+  --card-foreground: #faf7f2;
+  --popover: #1b1918;
+  --popover-foreground: #faf7f2;
+  --primary: #ff5e2b;
+  --primary-foreground: #ffffff;
+  --secondary: #262321;
+  --secondary-foreground: #faf7f2;
+  --muted: #211e1c;
+  --muted-foreground: #a8a29e;
+  --accent: #3d1d12;
+  --accent-foreground: #ffb499;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #2e2a27;
+  --input: #2e2a27;
+  --ring: #ff5e2b;
+  --chart-1: #ff5e2b;
+  --chart-2: #fb923c;
+  --chart-3: #fdba74;
+  --chart-4: #ea580c;
+  --chart-5: #c2410c;
+  --radius: 0.75rem;
+  --sidebar: #161413;
+  --sidebar-foreground: #faf7f2;
+  --sidebar-primary: #ff5e2b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #3d1d12;
+  --sidebar-accent-foreground: #ffb499;
+  --sidebar-border: #2e2a27;
+  --sidebar-ring: #ff5e2b;
+}
+
+/* ── Modern Minimal (tweakcn) ── */
 [data-theme="modern-minimal"] {
   --background: #ffffff;
   --foreground: #333333;
@@ -41,7 +115,6 @@
   --sidebar-border: #e5e7eb;
   --sidebar-ring: #3b82f6;
 }
-.dark,
 .dark [data-theme="modern-minimal"],
 [data-theme="modern-minimal"].dark {
   --background: #171717;

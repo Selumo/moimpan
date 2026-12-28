@@ -4,6 +4,10 @@
    ========================================================================== */
 
 :root,
+[data-font="gmarket-sans"] {
+  --font-active: "GmarketSans", "GmarketSansMedium", "Pretendard", sans-serif;
+}
+
 [data-font="pretendard"] {
   --font-active:
     "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -29,9 +33,7 @@
   --font-active: "Nanum Myeongjo", Georgia, serif;
 }
 
-[data-font="gmarket-sans"] {
-  --font-active: "GmarketSansMedium", "Pretendard", sans-serif;
-}
+/* gmarket-sans declared at top as default :root */
 
 [data-font="jetbrains-mono"] {
   --font-active: "JetBrains Mono", "Pretendard", monospace;

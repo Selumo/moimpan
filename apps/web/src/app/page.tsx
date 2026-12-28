@@ -1,5 +1,5 @@
-import { HomeView } from "@/views/home/HomeView";
+import { LiveLobbyView } from "@/views/lobby/LiveLobbyView";
 
 export default function Page() {
-  return <HomeView />;
+  return <LiveLobbyView />;
 }

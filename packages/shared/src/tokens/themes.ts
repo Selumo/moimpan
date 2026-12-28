@@ -5,6 +5,19 @@
  */
 export const THEME_PRESETS = [
   {
+    id: "moimpan",
+    label: "Moimpan (Vivid Orange)",
+    source: "custom",
+    preview: {
+      primary: "#ff4f17",
+      secondary: "#ede6dc",
+      accent: "#ffe6dc",
+      background: "#f7f3ec",
+      darkBackground: "#111010",
+      darkPrimary: "#ff5e2b",
+    },
+  },
+  {
     id: "modern-minimal",
     label: "Modern Minimal",
     source: "tweakcn",
