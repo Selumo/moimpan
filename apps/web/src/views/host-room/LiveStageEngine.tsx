@@ -1894,7 +1894,7 @@ export function LiveStageEngine({
                           <button
                             type="button"
                             onClick={() => setShowYtPlayer((v) => !v)}
-                            className="text-[11px] font-semibold text-muted-foreground underline underline-offset-4 hover:text-foreground"
+                            className="text-xs font-semibold text-muted-foreground underline underline-offset-4 hover:text-foreground"
                           >
                             {showYtPlayer
                               ? "유튜브 화면 다시 가리기 (블라인드)"

@@ -2,9 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { MoimpanLogo } from "@/shared/ui/moimpan-logo";
-import { Button } from "@/shared/ui/primitives/button";
+import { PartifulIconRail } from "@/widgets/partiful-shell/PartifulIconRail";
 
 function GoogleLogo() {
   return (
@@ -60,77 +58,89 @@ export function MoimpanLoginView() {
   };
 
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center bg-background p-5 text-foreground antialiased sm:p-10">
-      <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl border border-border bg-card shadow-2xl md:grid-cols-2">
-        {/* 좌측: 모임판 Google 원클릭 로그인 */}
-        <div className="flex flex-col justify-between p-8 sm:p-10">
-          <div>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+    <div className="relative flex min-h-svh flex-col justify-between bg-[#0c0c0e] text-white antialiased md:pl-14">
+      <PartifulIconRail isLoggedIn={false} />
+
+      {/* Partiful Login 스타일 상단 인디고·바이올렛·시안 오로라 워시 */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[340px]"
+        style={{
+          background:
+            "radial-gradient(65% 85% at 28% 0%, rgba(124, 58, 237, 0.55) 0%, transparent 70%), radial-gradient(55% 85% at 72% 0%, rgba(56, 189, 248, 0.42) 0%, transparent 72%), linear-gradient(180deg, rgba(67, 56, 202, 0.42) 0%, rgba(12, 12, 14, 0) 100%)",
+        }}
+      />
+
+      {/* 상단 우측 버튼 */}
+      <header className="relative z-10 flex items-center justify-between px-6 py-5 sm:px-10">
+        <Link href="/" className="text-sm font-black tracking-tight text-white md:invisible">
+          모임판
+        </Link>
+        <Link
+          href="/games"
+          className="inline-flex h-9 items-center rounded-full border border-white/25 bg-white/10 px-4 text-xs font-bold text-white backdrop-blur-md transition hover:bg-white/20"
+        >
+          게임 탐색
+        </Link>
+      </header>
+
+      {/* 중앙 미니멀 인증 블록 (Partiful Login 동일 레이아웃) */}
+      <main className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-start px-6 pt-12 text-center sm:pt-16">
+        <h1 className="text-2xl font-black tracking-tight text-white sm:text-3xl">
+          로그인 또는 시작하기
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-white/70">
+          진행자(MC)만 3초 로그인하면 16종 단체 게임, 실시간 전광판, 커스텀 퀴즈까지 전부 무료로
+          열려요.
+        </p>
+
+        <div className="mt-8 w-full max-w-sm space-y-4">
+          {error && (
+            <div
+              role="alert"
+              className="rounded-2xl border border-red-500/35 bg-red-500/10 px-4 py-3 text-xs font-semibold text-red-300"
             >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              홈으로 돌아가기
-            </Link>
-
-            <div className="mt-8">
-              <MoimpanLogo size="lg" />
+              {error}
             </div>
+          )}
 
-            <h1 className="mt-6 text-2xl font-black tracking-tight sm:text-3xl">
-              구글로 3초 만에 시작하세요
-            </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-              로그인 한 번이면 15종 단체 게임, 실시간 전광판, 효과음 보드, 커스텀 퀴즈까지 결제 없이
-              전부 무료로 열려요.
-            </p>
-          </div>
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => void handleGoogleSignIn()}
+            className="inline-flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-white px-6 text-sm font-extrabold text-[#09090b] shadow-[0_10px_28px_rgba(0,0,0,0.4)] transition hover:bg-neutral-200 active:scale-[0.98] disabled:opacity-60"
+          >
+            <GoogleLogo />
+            {loading ? "구글로 이동 중..." : "구글 계정으로 계속하기"}
+          </button>
 
-          <div className="mt-10 space-y-4">
-            {error && (
-              <div className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-xs font-medium text-destructive">
-                {error}
-              </div>
-            )}
-
-            <Button
-              size="lg"
-              disabled={loading}
-              onClick={() => void handleGoogleSignIn()}
-              className="h-13 w-full gap-3 bg-white text-base font-black text-zinc-900 shadow-md hover:bg-zinc-100 dark:bg-white dark:text-zinc-900 dark:hover:bg-zinc-200"
-            >
-              <GoogleLogo />
-              {loading ? "구글로 이동 중..." : "구글 계정으로 계속하기"}
-            </Button>
-
-            <div className="rounded-xl border border-border/70 bg-muted/35 px-4 py-3 text-xs text-muted-foreground">
-              참가자는 로그인할 필요 없어요. 진행자(MC)만 로그인해서 방을 열면 됩니다.
-            </div>
-
-            <p className="text-center text-[11px] text-muted-foreground">
-              계속 진행하면 모임판 이용약관 및 개인정보처리방침에 동의하게 됩니다.
-            </p>
-          </div>
+          <p className="text-xs text-white/55">
+            참가자는 로그인할 필요 없이 QR코드로 바로 입장합니다.
+          </p>
         </div>
+      </main>
 
-        {/* 우측: 현장 실사 비주얼 */}
-        <div className="relative hidden min-h-[480px] overflow-hidden bg-zinc-950 md:block">
-          <img
-            src="/images/hero-recreation.jpg"
-            alt="모임판으로 다 같이 레크레이션을 즐기는 현장"
-            className="h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-8 text-white">
-            <p className="text-xs font-bold text-primary">MT · 송년회 · 워크샵 · 회식</p>
-            <p className="mt-1.5 text-xl font-black leading-snug">
-              큰 화면에 띄우고 QR만 보여주면
-              <br />
-              모임 진행 준비 끝.
-            </p>
-          </div>
+      {/* Partiful Login 하단 미니멀 푸터 */}
+      <footer className="relative z-10 border-t border-white/10 px-6 py-10 text-center">
+        <p className="text-base font-black tracking-tight text-white">모임판</p>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+          <Link
+            href="/games"
+            className="inline-flex h-9 items-center rounded-full border border-white/20 px-4 text-xs font-bold text-white transition hover:bg-white/10"
+          >
+            게임 탐색
+          </Link>
+          <Link
+            href="/"
+            className="inline-flex h-9 items-center rounded-full bg-white px-4 text-xs font-bold text-[#09090b] transition hover:bg-neutral-200"
+          >
+            홈으로 돌아가기
+          </Link>
         </div>
-      </div>
+        <p className="mt-5 text-[11px] text-white/40">
+          계속 진행하면 모임판 이용약관 및 개인정보처리방침에 동의하게 됩니다.
+        </p>
+      </footer>
     </div>
   );
 }

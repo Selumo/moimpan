@@ -80,7 +80,7 @@ export const RECREATION_GAMES: RecreationGame[] = [
   {
     id: "speed-charades",
     title: "몸으로 말해요 · 고요 속의 외침",
-    description: "대형 제시어 띄우고 스페이스바로 정답과 패스 카운트",
+    description: "대형 제시어 띄우고 Space 키로 정답과 패스 카운트",
     category: "party",
     mode: "mc",
     requiresLogin: false,
@@ -228,7 +228,7 @@ export const FREE_TOOLKIT_ITEMS = [
   {
     id: "big-timer",
     title: "대형 타이머",
-    description: "뒷자리까지 크게 보이는 풀스크린 카운트다운",
+    description: "뒷자리까지 크게 보이는 전체화면 카운트다운",
     requiresLogin: false,
     occasions: ["MT", "송년회", "워크샵", "수련회"] as OccasionTag[],
   },

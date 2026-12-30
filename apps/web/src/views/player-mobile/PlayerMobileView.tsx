@@ -216,9 +216,7 @@ export function PlayerMobileView({ initialScreen = "join" }: PlayerMobileViewPro
                       당신은 시민입니다
                     </span>
                     <span className="mt-3 text-4xl font-black tracking-tight">떡볶이</span>
-                    <span className="mt-5 text-[11px] text-muted-foreground">
-                      다시 누르면 숨겨져요
-                    </span>
+                    <span className="mt-5 text-xs text-muted-foreground">다시 누르면 숨겨져요</span>
                   </>
                 ) : (
                   <>
@@ -323,7 +321,7 @@ export function PlayerMobileView({ initialScreen = "join" }: PlayerMobileViewPro
                   {(mcRating > 0 || serviceRating > 0) && (
                     <div className="space-y-2 border-t border-border/60 pt-2.5">
                       {reviewSaved ? (
-                        <p className="text-center text-[11px] font-bold text-emerald-500">
+                        <p className="text-center text-xs font-bold text-emerald-500">
                           소중한 평점과 응원이 MC와 모임판에 저장되었어요!
                         </p>
                       ) : (

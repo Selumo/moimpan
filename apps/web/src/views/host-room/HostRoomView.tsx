@@ -225,7 +225,7 @@ export function HostRoomView({ initialStage = "lobby", roomCode = "48291" }: Hos
 
               <div className="mt-5 flex items-center justify-between rounded-xl bg-muted/60 px-4 py-3">
                 <div>
-                  <p className="text-[11px] font-medium text-muted-foreground">입장 코드</p>
+                  <p className="text-xs font-medium text-muted-foreground">입장 코드</p>
                   <p className="font-mono text-3xl font-black tracking-[0.2em]">{roomCode}</p>
                 </div>
                 <Button
@@ -248,7 +248,7 @@ export function HostRoomView({ initialStage = "lobby", roomCode = "48291" }: Hos
 
               <Button size="lg" className="mt-4 w-full font-bold" onClick={() => setStage("hub")}>
                 게임 고르러 가기
-                <Kbd className="ml-2 text-[10px]">Space</Kbd>
+                <Kbd className="ml-2 text-xs">Space</Kbd>
               </Button>
             </div>
 
@@ -465,7 +465,7 @@ export function HostRoomView({ initialStage = "lobby", roomCode = "48291" }: Hos
                             <Button
                               size="sm"
                               variant={inCue ? "default" : "ghost"}
-                              className="h-6 px-2 text-[11px]"
+                              className="h-6 px-2 text-xs"
                               onClick={() => toggleCueSheet(game.id)}
                             >
                               {inCue ? "순서 포함" : "+ 순서"}
@@ -476,7 +476,7 @@ export function HostRoomView({ initialStage = "lobby", roomCode = "48291" }: Hos
                           </p>
                         </div>
                         <div className="mt-4 flex items-center justify-between border-t border-border/60 pt-3">
-                          <span className="text-[11px] text-muted-foreground">
+                          <span className="text-xs text-muted-foreground">
                             {game.durationMin}분 · {game.mode === "mc" ? "MC 진행" : "QR 참여"}
                           </span>
                           <Button
@@ -561,7 +561,7 @@ export function HostRoomView({ initialStage = "lobby", roomCode = "48291" }: Hos
                   <p className="font-mono text-lg font-black tracking-wider">{roomCode}</p>
                   <button
                     type="button"
-                    className="text-[11px] text-muted-foreground underline"
+                    className="text-xs text-muted-foreground underline"
                     onClick={() => setOpenToolModal("qr")}
                   >
                     Q 눌러 크게 보기
@@ -707,7 +707,7 @@ export function HostRoomView({ initialStage = "lobby", roomCode = "48291" }: Hos
                           key={rule.step}
                           className="rounded-2xl border border-border bg-muted/35 p-4"
                         >
-                          <span className="font-mono text-[11px] font-bold text-primary">
+                          <span className="font-mono text-xs font-bold text-primary">
                             {rule.step}
                           </span>
                           <p className="mt-1.5 text-sm font-extrabold">{rule.title}</p>
@@ -767,7 +767,7 @@ export function HostRoomView({ initialStage = "lobby", roomCode = "48291" }: Hos
                       onClick={() => setIsLivePlaying(true)}
                     >
                       게임 시작하기
-                      <Kbd className="ml-2.5 text-[10px]">Space</Kbd>
+                      <Kbd className="ml-2.5 text-xs">Space</Kbd>
                     </Button>
                     <Button
                       size="lg"
@@ -784,7 +784,7 @@ export function HostRoomView({ initialStage = "lobby", roomCode = "48291" }: Hos
                 <div className="flex flex-col items-center justify-between rounded-3xl border border-border bg-muted/30 p-7">
                   <div className="w-full text-center">
                     <p className="text-xs font-bold text-foreground">참여자 스마트폰 화면</p>
-                    <p className="mt-0.5 text-[11px] text-muted-foreground">
+                    <p className="mt-0.5 text-xs text-muted-foreground">
                       직접 눌러서 참가자 반응을 미리 확인해 보세요.
                     </p>
                   </div>
@@ -792,7 +792,7 @@ export function HostRoomView({ initialStage = "lobby", roomCode = "48291" }: Hos
                   <div className="my-5 w-[256px] rounded-[2.4rem] border-[6px] border-foreground/85 bg-background p-5 shadow-2xl">
                     <div className="mx-auto mb-5 h-1.5 w-14 rounded-full bg-muted" />
                     <div className="space-y-4 text-center">
-                      <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                      <div className="flex items-center justify-between text-xs text-muted-foreground">
                         <span className="font-mono font-bold">#{roomCode}</span>
                         <span className="font-semibold text-foreground">1팀 · 김민수</span>
                       </div>
@@ -814,11 +814,11 @@ export function HostRoomView({ initialStage = "lobby", roomCode = "48291" }: Hos
                         <span className="text-2xl font-black tracking-tight">
                           {previewBuzzed ? "0.38초!" : "누르기"}
                         </span>
-                        <span className="mt-0.5 text-[10px] opacity-85">
+                        <span className="mt-0.5 text-xs opacity-85">
                           {previewBuzzed ? "1등 접수됨" : "0.01초 단위 판정"}
                         </span>
                       </button>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-xs text-muted-foreground">
                         {playType === "all"
                           ? "팀원 누구나 먼저 누르면 팀 기회"
                           : "팀 대표자 1명만 활성화"}
@@ -848,7 +848,7 @@ export function HostRoomView({ initialStage = "lobby", roomCode = "48291" }: Hos
 
                   <div className="flex items-center gap-4">
                     <div className="text-right">
-                      <p className="text-[10px] font-semibold text-muted-foreground">남은 시간</p>
+                      <p className="text-xs font-semibold text-muted-foreground">남은 시간</p>
                       <p className="font-mono text-2xl font-black leading-none tabular-nums text-primary">
                         00:12
                       </p>

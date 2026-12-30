@@ -263,7 +263,7 @@ function extractYoutubeId(url?: string): string | null {
 
 function KeyCap({ children }: { children: React.ReactNode }) {
   return (
-    <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded border border-current/30 bg-black/25 px-1.5 font-mono text-[10px] font-bold leading-none">
+    <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded border border-current/30 bg-black/25 px-1.5 font-mono text-xs font-bold leading-none">
       {children}
     </span>
   );
@@ -534,13 +534,11 @@ export function QuizStudioView() {
           <div className="flex items-center justify-between pb-3">
             <div>
               <h2 className="text-sm font-black">문제 목록 ({questions.length})</h2>
-              <p className="text-[11px] text-muted-foreground">
-                원하는 게임을 골라 문제를 추가하세요.
-              </p>
+              <p className="text-xs text-muted-foreground">원하는 게임을 골라 문제를 추가하세요.</p>
             </div>
           </div>
 
-          <div className="max-h-[calc(100vh-250px)] flex-1 space-y-2 overflow-y-auto pr-1">
+          <div className="max-h-[calc(100vh-250px)] flex-1 space-y-1.5 overflow-y-auto pr-1">
             {questions.map((q, idx) => {
               const active = q.id === current?.id;
               return (
@@ -550,15 +548,17 @@ export function QuizStudioView() {
                     setSelectedId(q.id);
                     setPreviewShowAnswer(false);
                   }}
-                  className={`flex cursor-pointer items-start justify-between gap-2 rounded-xl border p-3 transition ${
-                    active ? "border-primary bg-accent/60" : "border-border/70 hover:bg-muted/40"
+                  className={`flex cursor-pointer items-start justify-between gap-2 rounded-xl px-3 py-2.5 transition ${
+                    active
+                      ? "bg-accent text-accent-foreground"
+                      : "bg-secondary/50 hover:bg-secondary"
                   }`}
                 >
                   <div className="min-w-0">
-                    <span className="font-mono text-[10px] font-bold text-primary">
+                    <span className="font-mono text-xs font-bold text-primary">
                       문제 {idx + 1} · {TYPE_LABEL_MAP[q.type]}
                     </span>
-                    <p className="mt-1 line-clamp-2 text-xs font-semibold">
+                    <p className="mt-1 line-clamp-2 text-xs font-semibold text-foreground">
                       {q.type === "music"
                         ? q.answer
                         : q.type === "word-chain"
@@ -569,13 +569,14 @@ export function QuizStudioView() {
                   <Button
                     size="icon"
                     variant="ghost"
-                    className="h-6 w-6 shrink-0"
+                    className="h-7 w-7 shrink-0"
+                    aria-label={`문제 ${idx + 1} 삭제`}
                     onClick={(e) => {
                       e.stopPropagation();
                       removeQuestion(q.id);
                     }}
                   >
-                    <Trash2 className="h-3 w-3 text-muted-foreground" />
+                    <Trash2 aria-hidden="true" className="h-3.5 w-3.5 text-muted-foreground" />
                   </Button>
                 </div>
               );
@@ -584,11 +585,12 @@ export function QuizStudioView() {
 
           <div className="space-y-2 pt-4">
             <Button
-              className="w-full gap-1.5 font-bold"
+              variant="secondary"
+              className="h-10 w-full gap-1.5 border border-border font-bold hover:border-primary/50"
               size="sm"
               onClick={() => setAddModalOpen(true)}
             >
-              <Plus className="h-3.5 w-3.5" /> 문제 추가
+              <Plus aria-hidden="true" className="h-3.5 w-3.5" /> 문제 추가
             </Button>
           </div>
         </section>
@@ -613,15 +615,19 @@ export function QuizStudioView() {
                 <Label className="text-xs font-bold">제한 시간</Label>
                 <div className="flex gap-1.5">
                   {[3, 10, 15, 20, 30].map((sec) => (
-                    <Button
+                    <button
                       key={sec}
-                      size="sm"
-                      variant={current.timeLimitSec === sec ? "default" : "outline"}
-                      className="h-8 font-mono text-xs"
+                      type="button"
+                      aria-pressed={current.timeLimitSec === sec}
+                      className={`h-9 rounded-lg border px-3 font-mono text-xs font-bold transition ${
+                        current.timeLimitSec === sec
+                          ? "border-primary/45 bg-accent text-accent-foreground"
+                          : "border-border bg-secondary text-muted-foreground hover:text-foreground"
+                      }`}
                       onClick={() => updateCurrent({ timeLimitSec: sec })}
                     >
                       {sec}초
-                    </Button>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -629,7 +635,7 @@ export function QuizStudioView() {
 
             {/* 노래 1초 듣기: 유튜브 임베드 설정 */}
             {current.type === "music" && (
-              <div className="space-y-4 rounded-2xl border border-border bg-muted/35 p-5">
+              <div className="space-y-4 rounded-xl bg-secondary/50 p-5">
                 <div className="space-y-2">
                   <Label className="text-xs font-bold">유튜브 링크 (URL)</Label>
                   <Input
@@ -638,7 +644,7 @@ export function QuizStudioView() {
                     placeholder="https://www.youtube.com/watch?v=..."
                     className="font-mono text-xs"
                   />
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-xs text-muted-foreground">
                     {youtubeId
                       ? `YouTube 영상 ID (${youtubeId}) 연결됨 · 공식 임베드로 오디오 구간만 재생`
                       : "유튜브 영상 링크를 붙여넣어 주세요."}
@@ -663,15 +669,19 @@ export function QuizStudioView() {
                     <Label className="text-xs font-bold">재생 길이</Label>
                     <div className="flex gap-1.5">
                       {([1, 3, 5] as const).map((dur) => (
-                        <Button
+                        <button
                           key={dur}
-                          size="sm"
-                          variant={current.clipDurationSec === dur ? "default" : "outline"}
-                          className="h-9 flex-1 font-mono text-xs"
+                          type="button"
+                          aria-pressed={current.clipDurationSec === dur}
+                          className={`h-9 flex-1 rounded-lg border font-mono text-xs font-bold transition ${
+                            current.clipDurationSec === dur
+                              ? "border-primary/45 bg-accent text-accent-foreground"
+                              : "border-border bg-secondary text-muted-foreground hover:text-foreground"
+                          }`}
                           onClick={() => updateCurrent({ clipDurationSec: dur })}
                         >
                           {dur}초
-                        </Button>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -754,37 +764,49 @@ export function QuizStudioView() {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="h-7 gap-1 px-2 text-[11px]"
+                  className="h-8 gap-1 px-2.5 text-xs"
                   onClick={() => setPreviewShowAnswer((v) => !v)}
                 >
-                  {previewShowAnswer ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
+                  {previewShowAnswer ? (
+                    <EyeOff aria-hidden="true" className="h-3.5 w-3.5" />
+                  ) : (
+                    <Eye aria-hidden="true" className="h-3.5 w-3.5" />
+                  )}
                   {previewShowAnswer ? "정답 숨김" : "정답 보기"}
                 </Button>
-                <div className="flex gap-0.5 rounded-lg border border-border p-0.5">
-                  <Button
-                    size="sm"
-                    variant={previewDevice === "mc" ? "default" : "ghost"}
-                    className="h-6 px-2 text-[11px]"
+                <div className="flex gap-0.5 rounded-lg bg-secondary p-0.5">
+                  <button
+                    type="button"
+                    aria-pressed={previewDevice === "mc"}
+                    className={`h-7 rounded-md px-2.5 text-xs font-bold transition ${
+                      previewDevice === "mc"
+                        ? "bg-accent text-accent-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
                     onClick={() => setPreviewDevice("mc")}
                   >
                     큰 화면
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant={previewDevice === "mobile" ? "default" : "ghost"}
-                    className="h-6 px-2 text-[11px]"
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={previewDevice === "mobile"}
+                    className={`h-7 rounded-md px-2.5 text-xs font-bold transition ${
+                      previewDevice === "mobile"
+                        ? "bg-accent text-accent-foreground"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
                     onClick={() => setPreviewDevice("mobile")}
                   >
                     폰
-                  </Button>
+                  </button>
                 </div>
               </div>
             </div>
 
             <div className="flex flex-1 flex-col justify-center">
               {previewDevice === "mc" ? (
-                <div className="space-y-4 rounded-2xl border border-border bg-zinc-950 p-5 text-center text-white">
-                  <div className="flex items-center justify-between text-[11px] text-zinc-400">
+                <div className="space-y-4 rounded-xl bg-background p-5 text-center text-foreground">
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>{TYPE_LABEL_MAP[current.type]}</span>
                     <span className="font-mono">
                       {current.type === "music"
@@ -795,20 +817,25 @@ export function QuizStudioView() {
 
                   {current.type === "music" ? (
                     <div className="space-y-4 py-3">
-                      <p className="text-sm font-bold text-zinc-200">{current.prompt}</p>
+                      <p className="text-sm font-bold text-foreground/90">{current.prompt}</p>
                       <div className="flex items-end justify-center gap-1.5 py-2">
                         {[18, 34, 24, 44, 30, 20, 38, 26, 16].map((h, i) => (
                           <span
                             key={i}
                             className={`w-1.5 rounded-full transition-all ${
-                              isTestingClip ? "animate-pulse bg-primary" : "bg-white/60"
+                              isTestingClip ? "animate-pulse bg-primary" : "bg-foreground/60"
                             }`}
                             style={{ height: `${h}px` }}
                           />
                         ))}
                       </div>
-                      <Button size="sm" className="gap-1.5 font-bold" onClick={triggerTestClip}>
-                        <Play className="h-3.5 w-3.5" />
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        className="gap-1.5 border border-border font-bold hover:border-primary/50"
+                        onClick={triggerTestClip}
+                      >
+                        <Play aria-hidden="true" className="h-3.5 w-3.5 text-primary" />
                         {isTestingClip
                           ? `${current.clipDurationSec ?? 1}초 재생 중...`
                           : `${current.clipDurationSec ?? 1}초 미리듣기`}
@@ -874,9 +901,7 @@ export function QuizStudioView() {
                       <div className="mx-auto flex h-28 w-28 items-center justify-center rounded-full bg-primary text-lg font-black text-primary-foreground shadow-lg">
                         버저
                       </div>
-                      <p className="text-[10px] text-muted-foreground">
-                        가장 먼저 누른 팀에게 기회
-                      </p>
+                      <p className="text-xs text-muted-foreground">가장 먼저 누른 팀에게 기회</p>
                     </div>
                   ) : (
                     <>
@@ -885,7 +910,7 @@ export function QuizStudioView() {
                         {current.choices.map((c, i) => (
                           <div
                             key={i}
-                            className="flex h-16 items-center justify-center rounded-xl border border-border bg-card p-1.5 text-[11px] font-bold"
+                            className="flex h-16 items-center justify-center rounded-xl bg-secondary p-1.5 text-xs font-bold"
                           >
                             {c}
                           </div>
@@ -895,12 +920,6 @@ export function QuizStudioView() {
                   )}
                 </div>
               )}
-            </div>
-
-            <div className="pt-4">
-              <Button className="w-full gap-1.5 font-bold" onClick={startTestMode}>
-                <Play className="h-4 w-4" /> 이 세트로 테스트 진행하기
-              </Button>
             </div>
           </section>
         )}
@@ -1024,7 +1043,7 @@ export function QuizStudioView() {
                         className="grid grid-cols-[44px_80px_1fr_1fr_64px] items-center border-b border-border/50 px-4 py-2.5 text-xs last:border-b-0"
                       >
                         <span className="font-mono font-bold text-muted-foreground">{i + 1}</span>
-                        <span className="text-[11px] font-bold text-muted-foreground">
+                        <span className="text-xs font-bold text-muted-foreground">
                           {TYPE_LABEL_MAP[q.type]}
                         </span>
                         <span className="truncate pr-2 font-semibold">{q.prompt}</span>

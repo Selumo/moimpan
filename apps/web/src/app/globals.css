@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../");
 @import "../shared/styles/themes.css";
 @import "../shared/styles/fonts.css";
 
@@ -332,6 +332,139 @@ html[data-magicui-theme-vt="active"]::view-transition-new(root) {
 
 .animate-stage-border-flash {
   animation: stage-border-flash 0.65s ease-out forwards;
+}
+
+@keyframes hero-spotlight-breathe {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-1.5%, 1.5%, 0) scale(1.05);
+  }
+}
+
+.animate-hero-spotlight {
+  animation: hero-spotlight-breathe 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-spotlight {
+    animation: none;
+  }
+}
+
+/* ── React Bits 포팅 모션 (shared/ui/motion) ───────────────────────────── */
+
+/* BlurText: 흐릿한 상태에서 또렷해지며 내려앉는 글자 */
+@keyframes motion-blur-in {
+  0% {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translate3d(0, -0.35em, 0);
+  }
+  60% {
+    opacity: 0.7;
+    filter: blur(4px);
+    transform: translate3d(0, 0.04em, 0);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.motion-blur-in {
+  animation: motion-blur-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* AnimatedContent: 목록이 목록으로 등장할 때의 스태거 (지연은 --stagger-index로 주고 상한을 둔다) */
+@keyframes motion-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.motion-rise-in {
+  animation: motion-rise-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(min(var(--stagger-index, 0), 8) * 45ms + var(--stagger-base, 0ms));
+}
+
+/* 채팅 말풍선: 말꼬리 쪽 모서리에서 튀어나오며 도착 */
+@keyframes motion-bubble-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.motion-bubble-in {
+  animation: motion-bubble-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transform-origin: bottom left;
+}
+
+.motion-bubble-in[data-side="right"] {
+  transform-origin: bottom right;
+}
+
+/* 토스트 등장 */
+@keyframes motion-toast-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.motion-toast-in {
+  animation: motion-toast-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* SpotlightCard: 마우스가 있는 기기에서만 켜지는 커서 조명 */
+.motion-spotlight-light {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+@media (hover: hover) {
+  .motion-spotlight:hover > .motion-spotlight-light,
+  .motion-spotlight:focus-within > .motion-spotlight-light {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-blur-in,
+  .motion-rise-in,
+  .motion-bubble-in,
+  .motion-toast-in {
+    animation: none;
+  }
+}
+
+/* 로비(홈·게임 탐색) 표면: 키보드 포커스 링과 텍스트 선택 색을 브랜드 톤으로 통일 */
+.lobby-surface :where(a, button, [role="button"]):focus-visible {
+  outline: 2px solid #ff5e2b;
+  outline-offset: 2px;
+}
+
+.lobby-surface ::selection {
+  background: rgba(255, 94, 43, 0.35);
 }
 
 /* MC 어드민 콘솔 전용 화이트 SaaS 테마 스코프 (html.dark 위에서 독립적으로 라이트 어드민 토큰 적용) */

@@ -1,0 +1,402 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T11:55:00.000Z",
+  "title": "Design System: 모임판 (Moimpan)",
+  "extensions": {
+    "colorMeta": {
+      "stage-signal-orange": {
+        "role": "primary",
+        "displayName": "Stage Signal Orange",
+        "canonical": "#ff5e2b",
+        "tonalRamp": [
+          "#2d0e05",
+          "#591b0a",
+          "#8a2b10",
+          "#c23d16",
+          "#ff5e2b",
+          "#ff845c",
+          "#ffb499",
+          "#ffe6dc"
+        ]
+      },
+      "stage-charcoal": {
+        "role": "neutral",
+        "displayName": "Stage Charcoal",
+        "canonical": "#111010",
+        "tonalRamp": [
+          "#0a0909",
+          "#111010",
+          "#1b1918",
+          "#262321",
+          "#3a3532",
+          "#6b645f",
+          "#a8a29e",
+          "#faf7f2"
+        ]
+      },
+      "stage-card": {
+        "role": "neutral",
+        "displayName": "Stage Card",
+        "canonical": "#1b1918",
+        "tonalRamp": [
+          "#111010",
+          "#161413",
+          "#1b1918",
+          "#262321",
+          "#3a3532",
+          "#6b645f",
+          "#a8a29e",
+          "#faf7f2"
+        ]
+      },
+      "stage-sidebar": {
+        "role": "neutral",
+        "displayName": "Stage Sidebar",
+        "canonical": "#161413",
+        "tonalRamp": [
+          "#0a0909",
+          "#111010",
+          "#161413",
+          "#211e1c",
+          "#3a3532",
+          "#6b645f",
+          "#a8a29e",
+          "#faf7f2"
+        ]
+      },
+      "warm-ash": {
+        "role": "neutral",
+        "displayName": "Warm Ash",
+        "canonical": "#262321",
+        "tonalRamp": [
+          "#111010",
+          "#1b1918",
+          "#262321",
+          "#3a3532",
+          "#57534e",
+          "#78716c",
+          "#a8a29e",
+          "#e7e5e4"
+        ]
+      },
+      "dimmed-console": {
+        "role": "neutral",
+        "displayName": "Dimmed Console",
+        "canonical": "#211e1c",
+        "tonalRamp": [
+          "#111010",
+          "#161413",
+          "#211e1c",
+          "#2e2a27",
+          "#57534e",
+          "#78716c",
+          "#a8a29e",
+          "#e7e5e4"
+        ]
+      },
+      "hairline-charcoal": {
+        "role": "neutral",
+        "displayName": "Hairline Charcoal",
+        "canonical": "#2e2a27",
+        "tonalRamp": [
+          "#161413",
+          "#211e1c",
+          "#2e2a27",
+          "#44403c",
+          "#57534e",
+          "#78716c",
+          "#a8a29e",
+          "#e7e5e4"
+        ]
+      },
+      "cream-chalk": {
+        "role": "neutral",
+        "displayName": "Cream Chalk",
+        "canonical": "#faf7f2",
+        "tonalRamp": [
+          "#1c1917",
+          "#44403c",
+          "#78716c",
+          "#a8a29e",
+          "#d6d3d1",
+          "#e7e5e4",
+          "#f5f2ec",
+          "#faf7f2"
+        ]
+      },
+      "muted-stone": {
+        "role": "neutral",
+        "displayName": "Muted Stone",
+        "canonical": "#a8a29e",
+        "tonalRamp": [
+          "#1c1917",
+          "#292524",
+          "#44403c",
+          "#57534e",
+          "#78716c",
+          "#a8a29e",
+          "#d6d3d1",
+          "#f5f5f4"
+        ]
+      },
+      "ember-surface": {
+        "role": "accent",
+        "displayName": "Ember Glow Surface",
+        "canonical": "#3d1d12",
+        "tonalRamp": [
+          "#1f0d07",
+          "#3d1d12",
+          "#612c19",
+          "#8a3c20",
+          "#c24f27",
+          "#f97316",
+          "#ffb499",
+          "#ffe6dc"
+        ]
+      },
+      "ember-peach": {
+        "role": "accent",
+        "displayName": "Soft Ember Peach",
+        "canonical": "#ffb499",
+        "tonalRamp": [
+          "#3d1d12",
+          "#612c19",
+          "#8a3c20",
+          "#c24f27",
+          "#ff5e2b",
+          "#ff845c",
+          "#ffb499",
+          "#fff1eb"
+        ]
+      },
+      "buzzer-red": {
+        "role": "semantic",
+        "displayName": "Buzzer Red",
+        "canonical": "#ef4444",
+        "tonalRamp": [
+          "#450a0a",
+          "#7f1d1d",
+          "#991b1b",
+          "#dc2626",
+          "#ef4444",
+          "#f87171",
+          "#fca5a5",
+          "#fee2e2"
+        ]
+      },
+      "admin-canvas": {
+        "role": "neutral",
+        "displayName": "Admin Canvas",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#18181b",
+          "#3f3f46",
+          "#71717a",
+          "#a1a1aa",
+          "#d4d4d8",
+          "#e4e4e7",
+          "#f4f4f5",
+          "#ffffff"
+        ]
+      },
+      "admin-ink": {
+        "role": "neutral",
+        "displayName": "Admin Ink",
+        "canonical": "#09090b",
+        "tonalRamp": [
+          "#09090b",
+          "#18181b",
+          "#27272a",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#d4d4d8",
+          "#fafafa"
+        ]
+      },
+      "admin-border": {
+        "role": "neutral",
+        "displayName": "Admin Border",
+        "canonical": "#e4e4e7",
+        "tonalRamp": [
+          "#27272a",
+          "#52525b",
+          "#71717a",
+          "#a1a1aa",
+          "#d4d4d8",
+          "#e4e4e7",
+          "#f4f4f5",
+          "#fafafa"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "히어로 타이틀, 대형 제시어 카드, 카운트다운 숫자."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "섹션 제목, 게임 대기실 및 시상식 타이틀."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "게임 카드 제목, 모달 헤더, 브랜드 워드마크."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "게임 설명, 안내 문구, 일반 본문."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "필터 칩, 단축키 키캡(Kbd), 툴킷 버튼 라벨, 상태 배지."
+      }
+    },
+    "shadows": [
+      {
+        "name": "stage-panel",
+        "value": "0 8px 24px rgba(0, 0, 0, 0.35)",
+        "purpose": "모달, 드롭다운, 팝오버 등 무대 위 오버레이에만 제한 사용."
+      },
+      {
+        "name": "signal-glow",
+        "value": "0 0 0 2px rgba(255, 94, 43, 0.35)",
+        "purpose": "포커스 링 및 활성 버저·카운트다운 강조."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-standard",
+        "value": "cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "기본 UI 전환(250ms)."
+      },
+      {
+        "name": "ease-emphasized",
+        "value": "cubic-bezier(0.05, 0.7, 0.1, 1)",
+        "purpose": "대형 제시어·시상식 진입 강조(450ms)."
+      },
+      {
+        "name": "ease-exit",
+        "value": "cubic-bezier(0.3, 0, 1, 1)",
+        "purpose": "모달·배너 빠른 퇴장(150ms)."
+      },
+      {
+        "name": "countdown-pop",
+        "value": "0.65s cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "3·2·1 카운트다운 임팩트 팝 애니메이션."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "무대 위 핵심 CTA 및 방 생성 액션에 사용하는 오렌지 솔리드 버튼.",
+      "html": "<button class=\"ds-btn-primary\">무료로 방 만들기</button>",
+      "css": ".ds-btn-primary { background: #ff5e2b; color: #111010; border: none; border-radius: 12px; padding: 10px 20px; height: 40px; font-family: \"GmarketSans\", \"Pretendard\", sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.15s cubic-bezier(0.2,0,0,1), transform 0.15s; } .ds-btn-primary:hover { background: #ff6f42; } .ds-btn-primary:active { transform: scale(0.98); } .ds-btn-primary:focus-visible { outline: 2px solid #ff5e2b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "파티 툴킷 및 보조 액션용 웜 애쉬 버튼.",
+      "html": "<button class=\"ds-btn-secondary\">응원 점수 <kbd class=\"ds-kbd\">C</kbd></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 6px; background: #262321; color: #faf7f2; border: 1px solid #2e2a27; border-radius: 12px; padding: 8px 16px; height: 36px; font-family: \"GmarketSans\", \"Pretendard\", sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; transition: background 0.15s; } .ds-btn-secondary:hover { background: #2e2a27; } .ds-btn-secondary:focus-visible { outline: 2px solid #ff5e2b; outline-offset: 2px; } .ds-kbd { background: #111010; color: #a8a29e; border: 1px solid #2e2a27; border-radius: 6px; padding: 1px 5px; font-size: 10px; font-family: monospace; }"
+    },
+    {
+      "name": "Room Code Input",
+      "kind": "input",
+      "refersTo": "input-code",
+      "description": "참가자가 5자리 방 코드를 입력하는 다크 고대비 입력 필드.",
+      "html": "<input class=\"ds-input-code\" type=\"text\" placeholder=\"5자리 방 코드 입력\" aria-label=\"방 코드\" />",
+      "css": ".ds-input-code { background: #211e1c; color: #faf7f2; border: 1px solid #2e2a27; border-radius: 12px; padding: 10px 14px; height: 40px; font-family: \"GmarketSans\", \"Pretendard\", sans-serif; font-size: 14px; width: 220px; transition: border-color 0.15s, box-shadow 0.15s; } .ds-input-code::placeholder { color: #a8a29e; } .ds-input-code:focus-visible { outline: none; border-color: #ff5e2b; box-shadow: 0 0 0 2px rgba(255,94,43,0.35); }"
+    },
+    {
+      "name": "Occasion Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter-active",
+      "description": "모임 상황(#MT, #송년회 등) 필터링용 알약형 칩.",
+      "html": "<div class=\"ds-chip-row\"><button class=\"ds-chip ds-chip-active\">#MT</button><button class=\"ds-chip\">#송년회</button></div>",
+      "css": ".ds-chip-row { display: inline-flex; gap: 8px; } .ds-chip { background: #262321; color: #a8a29e; border: 1px solid #2e2a27; border-radius: 9999px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s; } .ds-chip:hover { color: #faf7f2; border-color: #57534e; } .ds-chip-active { background: #3d1d12; color: #ffb499; border-color: rgba(255,94,43,0.45); } .ds-chip:focus-visible { outline: 2px solid #ff5e2b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Game Stage Card",
+      "kind": "card",
+      "refersTo": "card-stage",
+      "description": "15종 단체 게임을 표시하는 다크 스테이지 카드.",
+      "html": "<article class=\"ds-card-stage\"><div class=\"ds-card-top\"><span class=\"ds-badge\">QR 참여</span></div><h3 class=\"ds-card-title\">선착순 퀴즈 버저</h3><p class=\"ds-card-desc\">0.01초 단위 서버 판정으로 1~3등 순서를 즉시 표시합니다.</p></article>",
+      "css": ".ds-card-stage { background: #1b1918; color: #faf7f2; border: 1px solid #2e2a27; border-radius: 16px; padding: 20px; max-width: 280px; transition: border-color 0.15s, transform 0.15s; } .ds-card-stage:hover { border-color: #ff5e2b; transform: translateY(-2px); } .ds-card-top { margin-bottom: 10px; } .ds-badge { background: #3d1d12; color: #ffb499; border-radius: 9999px; padding: 3px 10px; font-size: 11px; font-weight: 700; } .ds-card-title { margin: 0 0 6px; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; } .ds-card-desc { margin: 0; font-size: 13px; color: #a8a29e; line-height: 1.5; }"
+    },
+    {
+      "name": "Party Toolkit Bar",
+      "kind": "custom",
+      "refersTo": "button-secondary",
+      "description": "MC 진행 방 하단에 고정되어 타이머·룰렛·응원 점수·효과음 단축키를 제공하는 시그니처 컨트롤 바.",
+      "html": "<div class=\"ds-toolkit\"><span class=\"ds-toolkit-label\">진행 도구</span><button class=\"ds-toolkit-btn\">타이머</button><button class=\"ds-toolkit-btn\">벌칙 룰렛</button><button class=\"ds-toolkit-btn ds-toolkit-active\">점수 ×2</button></div>",
+      "css": ".ds-toolkit { display: inline-flex; align-items: center; gap: 8px; background: rgba(27,25,24,0.95); border: 1px solid #2e2a27; border-radius: 12px; padding: 8px 14px; font-family: \"GmarketSans\", \"Pretendard\", sans-serif; } .ds-toolkit-label { font-size: 12px; font-weight: 700; color: #a8a29e; margin-right: 4px; } .ds-toolkit-btn { background: transparent; color: #faf7f2; border: 1px solid #2e2a27; border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer; } .ds-toolkit-btn:hover { background: #262321; } .ds-toolkit-active { background: #ff5e2b; border-color: #ff5e2b; color: #ffffff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Broadcast Cue Desk",
+    "overview": "모임판의 시각 언어는 어두운 행사장·MT 숙소·강의실 빔프로젝터 앞에서 빛을 발하는 한국형 예능 방송 큐시트 데스크를 지향합니다. 짙은 웜 차콜 무대 위에 단 하나의 신호색(Stage Signal Orange)으로 시선을 집중시키고, 굵은 기하학적 한글 타이포그래피(Gmarket Sans)로 뒷자리 참가자도 0.5초 만에 문제와 점수를 읽을 수 있도록 설계되었습니다.\n\n일반적인 SaaS 화이트 대시보드나 보라·파랑 네온 AI 템플릿을 의도적으로 배제합니다. MC 무대와 참여자 모바일은 다크 전용 톤을 유지하며, 사전 준비·콘솔 관리 화면(.admin-surface)에만 독립된 화이트 스코프를 허용합니다.",
+    "keyCharacteristics": [
+      "웜 차콜 다크 캔버스 위 단색 비비드 오렌지 포인트로 빔프로젝터 눈부심을 차단",
+      "Gmarket Sans 중심의 높은 판독성과 예능 자막 같은 펀치감 있는 제목 위계",
+      "하단 고정 파티 툴킷 바와 키보드 단축키(Space, Q, C, 1~6)를 노출하는 오퍼레이션 중심 레이아웃",
+      "한글 어절 깨짐을 막는 word-break: keep-all 전역 적용"
+    ],
+    "rules": [
+      {
+        "name": "The Single-Signal Spotlight Rule",
+        "body": "무대 화면에서 고채도 액센트는 Stage Signal Orange 하나만 유지합니다. 여러 색상의 그라데이션이나 무지개 배지를 섞지 않고, 오직 현재 MC가 눌러야 할 주 액션과 점수/버저 강조에만 오렌지를 허락합니다.",
+        "section": "colors"
+      },
+      {
+        "name": "The Projector Warm-Dark Rule",
+        "body": "순수 검정(#000000)과 순수 흰색(#ffffff)의 차가운 대비 대신 웜 차콜(#111010)과 크림 초크(#faf7f2) 조합을 사용해 어두운 실내 빔프로젝터 환경에서 눈의 피로를 줄입니다.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flat-Stage Layering Rule",
+        "body": "일반 카드나 버튼에 번지는 네온 글로우 그림자를 쓰지 않습니다. 표면 밝기 단계(#111010 → #1b1918 → #262321)와 1px 보더만으로 위계를 분리합니다.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do 다크 캔버스(#111010)와 카드(#1b1918) 위에서 모든 주 액션을 Stage Signal Orange(#ff5e2b) 단일 포인트로 통일합니다.",
+      "Do 한글 텍스트 전반에 word-break: keep-all을 유지하고, MC 무대 제목·제시어는 Gmarket Sans Bold로 원거리 가독성을 확보합니다.",
+      "Do 단축키가 연결된 MC 컨트롤에는 Kbd 배지(Space, C, Q, 1~6)를 함께 노출해 현장 조작 학습 비용을 줄입니다.",
+      "Do 빔프로젝터 무대(/host/*)와 참여자 모바일(/play/*)에서는 외부 플로팅 위젯을 숨겨 화면 가림과 오클릭을 방지합니다."
+    ],
+    "donts": [
+      "Don't 보라색·파란색 그라데이션 배경이나 무지개 보더, 장식용 네온 글로우 그림자를 카드와 히어로에 추가하지 않습니다.",
+      "Don't .admin-surface 스코프 밖의 일반 로비·무대·참여자 화면에 화이트 배경이나 라이트/다크 토글을 임의로 도입하지 않습니다.",
+      "Don't 실제 보유하지 않은 누적 사용자 수, 가짜 평점·후기 배지, 의미 없는 장식 통계를 히어로에 배치하지 않습니다.",
+      "Don't apps/web/src/shared/ui/primitives/ 벤더 프리미티브를 직접 수정해 스타일을 덮어쓰지 않고, 조합·래핑은 widgets/ 또는 features/에서 수행합니다."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "f521fb71df3318d0edf8a5970227aaa069b0bf645cb20115c9495c9511a7fb0c"
+  }
+}

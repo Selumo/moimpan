@@ -300,7 +300,7 @@ export function LivePlayerMobileView({ roomCode }: { roomCode: string }) {
                       </Button>
                     </div>
                     {reviewSaved && (
-                      <p className="text-center text-[11px] font-bold text-emerald-500">
+                      <p className="text-center text-xs font-bold text-emerald-500">
                         평점과 후기가 저장되었습니다!
                       </p>
                     )}

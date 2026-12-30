@@ -55,7 +55,7 @@ export function ChatwootWidget() {
     syncVisibility();
     const timer = window.setTimeout(syncVisibility, 400);
     return () => window.clearTimeout(timer);
-  }, [isAllowedPath, pathname]);
+  }, [isAllowedPath]);
 
   if (!baseUrl || !websiteToken || !isAllowedPath) return null;
 

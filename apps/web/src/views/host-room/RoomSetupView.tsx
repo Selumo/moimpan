@@ -559,7 +559,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
             onBlur={() => void persistDeck({ cover: { ...cover, title }, title })}
             className="w-44 truncate rounded-md border border-transparent px-2 py-1 text-sm font-black text-zinc-950 hover:border-zinc-300 focus:border-zinc-900 focus:outline-none sm:w-64"
           />
-          <span className="hidden rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-zinc-500 sm:inline">
+          <span className="hidden rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs font-bold text-zinc-500 sm:inline">
             #{room.code}
           </span>
         </div>
@@ -638,11 +638,11 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
           <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
             <div>
               <p className="text-xs font-black text-zinc-900">슬라이드 ({totalSlidesCount})</p>
-              <p className="text-[11px] text-zinc-500">표지 · QR · 게임 · 평점</p>
+              <p className="text-xs text-zinc-500">표지 · QR · 게임 · 평점</p>
             </div>
             <Button
               size="sm"
-              className="h-7 gap-1 bg-zinc-900 px-2.5 text-[11px] font-bold text-white hover:bg-zinc-800"
+              className="h-7 gap-1 bg-zinc-900 px-2.5 text-xs font-bold text-white hover:bg-zinc-800"
               onClick={() => {
                 setAddModalTab("all");
                 setAddModalOpen(true);
@@ -663,7 +663,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                   : "border-zinc-200 bg-white hover:border-zinc-300"
               }`}
             >
-              <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold text-zinc-500">
+              <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-zinc-500">
                 <span>SLIDE 1</span>
                 <span className="rounded bg-zinc-200/80 px-1.5 py-0.5 text-zinc-700">
                   표지 {cover.showQr !== false ? "· QR" : ""}
@@ -683,7 +683,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                   <p className={`truncate text-[8px] font-bold ${coverTheme.accentClass}`}>
                     {cover.badge}
                   </p>
-                  <p className="mt-0.5 line-clamp-2 text-[11px] font-black leading-tight">
+                  <p className="mt-0.5 line-clamp-2 text-xs font-black leading-tight">
                     {cover.title || title}
                   </p>
                 </div>
@@ -704,7 +704,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                   : "border-zinc-200 bg-white hover:border-zinc-300"
               } ${!qrLobby.enabled ? "opacity-55" : ""}`}
             >
-              <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold text-zinc-500">
+              <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-zinc-500">
                 <span>SLIDE 2 · QR 참가 현황</span>
                 <button
                   type="button"
@@ -725,9 +725,9 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                   <QrCode className="h-8 w-8" />
                 </div>
                 <div className="min-w-0 flex-1 pl-2.5 text-left">
-                  <p className="font-mono text-[9px] font-bold text-[#FF5E2B]">#{room.code}</p>
-                  <p className="mt-0.5 truncate text-[11px] font-black">실시간 참가 · 팀 현황</p>
-                  <p className="text-[9px] text-zinc-400">
+                  <p className="font-mono text-xs font-bold text-[#FF5E2B]">#{room.code}</p>
+                  <p className="mt-0.5 truncate text-xs font-black">실시간 참가 · 팀 현황</p>
+                  <p className="text-xs text-zinc-400">
                     {room.participants?.length ?? 0}명 · {room.teams.length}팀
                   </p>
                 </div>
@@ -752,7 +752,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                         : "border-zinc-200 bg-white hover:border-zinc-300"
                     }`}
                   >
-                    <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold text-zinc-500">
+                    <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-zinc-500">
                       <span>SLIDE {slideNumber} · 팀명 정하기</span>
                       <div className="flex items-center gap-0.5">
                         <button
@@ -803,7 +803,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                           </span>
                         ))}
                       </div>
-                      <p className="truncate text-center text-[9px] font-black">
+                      <p className="truncate text-center text-xs font-black">
                         {teamNamingSlide.title}
                       </p>
                     </div>
@@ -825,7 +825,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                         : "border-zinc-200 bg-white hover:border-zinc-300"
                     }`}
                   >
-                    <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold text-zinc-500">
+                    <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-zinc-500">
                       <span>SLIDE {slideNumber} · PPT</span>
                       <div className="flex items-center gap-0.5">
                         <button
@@ -868,7 +868,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                       <p className={`text-[8px] font-bold ${pptTheme.accentClass}`}>
                         {slide?.badge ?? "PPT"}
                       </p>
-                      <p className="mt-0.5 line-clamp-2 text-[11px] font-black leading-tight">
+                      <p className="mt-0.5 line-clamp-2 text-xs font-black leading-tight">
                         {slide?.title ?? "프레젠테이션 슬라이드"}
                       </p>
                     </div>
@@ -890,7 +890,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                       : "border-zinc-200 bg-white hover:border-zinc-300"
                   }`}
                 >
-                  <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold text-zinc-500">
+                  <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-zinc-500">
                     <span>
                       SLIDE {slideNumber} · {cfg.questions.length}문제
                     </span>
@@ -947,7 +947,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                   : "border-zinc-200 bg-white hover:border-zinc-300"
               } ${!reviewSlide.enabled ? "opacity-55" : ""}`}
             >
-              <div className="mb-1.5 flex items-center justify-between text-[10px] font-bold text-zinc-500">
+              <div className="mb-1.5 flex items-center justify-between text-xs font-bold text-zinc-500">
                 <span>LAST · 평점 남기기</span>
                 <button
                   type="button"
@@ -973,8 +973,8 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                     <Star key={n} className="h-3 w-3 fill-amber-400" />
                   ))}
                 </div>
-                <p className="mt-1.5 line-clamp-1 text-[11px] font-black">{reviewSlide.title}</p>
-                <p className="text-[9px] text-zinc-400">진행자 & 모임판 평점 QR</p>
+                <p className="mt-1.5 line-clamp-1 text-xs font-black">{reviewSlide.title}</p>
+                <p className="text-xs text-zinc-400">진행자 & 모임판 평점 QR</p>
               </div>
             </div>
           </div>
@@ -1075,9 +1075,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                         <QRCodeSvg />
                       </QRCode>
                     </div>
-                    <p className="mt-3 text-[11px] font-bold text-zinc-300">
-                      스마트폰 QR 스캔 입장
-                    </p>
+                    <p className="mt-3 text-xs font-bold text-zinc-300">스마트폰 QR 스캔 입장</p>
                     <p className="mt-0.5 font-mono text-2xl font-black tracking-widest text-white">
                       #{room.code}
                     </p>
@@ -1143,7 +1141,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                     />
                   </div>
                   <div className="shrink-0 rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-right">
-                    <p className="text-[11px] font-bold text-zinc-400">실시간 접속</p>
+                    <p className="text-xs font-bold text-zinc-400">실시간 접속</p>
                     <p className="font-mono text-2xl font-black text-[#FF5E2B]">
                       {room.participants?.length ?? 0}명
                     </p>
@@ -1261,7 +1259,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                     </QRCode>
                   </div>
                   <p className="mt-3 text-xs font-bold text-white">평점 · 후기 남기기</p>
-                  <p className="mt-0.5 text-[11px] text-zinc-400">10초 만에 별점 제출</p>
+                  <p className="mt-0.5 text-xs text-zinc-400">10초 만에 별점 제출</p>
                 </div>
               </div>
             </div>
@@ -1332,7 +1330,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                         {i + 1}
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="mb-1 flex items-center gap-1 text-[10px] font-bold text-zinc-400">
+                        <p className="mb-1 flex items-center gap-1 text-xs font-bold text-zinc-400">
                           <Pencil className="h-3 w-3 text-[#FF5E2B]" /> {i + 1}번 팀 이름 입력
                         </p>
                         <input
@@ -1474,7 +1472,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                   </div>
 
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[11px] font-bold text-zinc-500">프리셋:</span>
+                    <span className="text-xs font-bold text-zinc-500">프리셋:</span>
                     {[5, 10, 15, 20].map((cnt) => (
                       <button
                         key={cnt}
@@ -1648,9 +1646,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                           ) : (
                             <div className="flex h-40 w-40 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/25 bg-black/40 p-3 text-center text-zinc-400 sm:h-48 sm:w-48">
                               <ImagePlus className="h-7 w-7" />
-                              <span className="mt-1.5 text-[11px] font-bold">
-                                사진을 업로드하세요
-                              </span>
+                              <span className="mt-1.5 text-xs font-bold">사진을 업로드하세요</span>
                             </div>
                           )}
 
@@ -1726,7 +1722,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                                         setCustomGames(nextGames);
                                         void persistDeck({ customGames: nextGames });
                                       }}
-                                      className={`rounded-md px-2.5 py-1 text-[11px] font-bold transition ${
+                                      className={`rounded-md px-2.5 py-1 text-xs font-bold transition ${
                                         active
                                           ? "bg-white text-zinc-950"
                                           : "bg-white/10 text-zinc-300 hover:bg-white/20"
@@ -1739,7 +1735,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                               </div>
                             )}
 
-                            <p className="text-[11px] text-zinc-400">
+                            <p className="text-xs text-zinc-400">
                               {activeGameId === "face-crop"
                                 ? "사진을 올리면 자동으로 잘라서 뒤섞입니다 · 정답 공개 시 원본 복원!"
                                 : "동기·교수님·연예인 사진을 자유롭게 올려보세요"}
@@ -1903,7 +1899,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                       <button
                         type="button"
                         onClick={() => handleDeleteQuestion(activeGameId, numericQIdx)}
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-semibold text-zinc-500 hover:bg-red-50 hover:text-red-600"
+                        className="inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold text-zinc-500 hover:bg-red-50 hover:text-red-600"
                       >
                         <Trash2 className="h-3 w-3" /> 현재 문제 삭제
                       </button>
@@ -1930,7 +1926,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                         >
                           게임 설명
                         </span>
-                        <p className="mt-1 line-clamp-1 text-[11px] font-black">
+                        <p className="mt-1 line-clamp-1 text-xs font-black">
                           {activeGameConfig.title}
                         </p>
                         <p className="line-clamp-1 text-[8px] text-zinc-300">
@@ -1955,7 +1951,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                           {/* 16:9 다크 미리보기 썸네일 */}
                           <div className="flex aspect-video w-full flex-col justify-between bg-[#111010] p-2 text-white">
                             <div className="flex items-center justify-between">
-                              <span className="rounded bg-[#FF5E2B] px-1.5 py-0.5 font-mono text-[9px] font-black">
+                              <span className="rounded bg-[#FF5E2B] px-1.5 py-0.5 font-mono text-xs font-black">
                                 Q{qIdx + 1}
                               </span>
                               {q.clue && (
@@ -1967,7 +1963,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                             <p className="line-clamp-1 text-center text-xs font-black text-white">
                               {q.prompt}
                             </p>
-                            <p className="truncate text-center text-[9px] font-semibold text-zinc-400">
+                            <p className="truncate text-center text-xs font-semibold text-zinc-400">
                               답: {q.answer}
                             </p>
                           </div>
@@ -1982,7 +1978,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                       className="flex aspect-video w-36 shrink-0 flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-zinc-300 bg-zinc-50 text-zinc-500 transition hover:border-zinc-900 hover:bg-zinc-100 hover:text-zinc-900"
                     >
                       <Plus className="h-5 w-5" />
-                      <span className="text-[11px] font-bold">문제 추가</span>
+                      <span className="text-xs font-bold">문제 추가</span>
                     </button>
                   </div>
                 </div>
@@ -2009,7 +2005,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                             ? "PPT 슬라이드 설정"
                             : "게임 슬라이드 설정"}
                 </p>
-                <p className="text-[11px] text-zinc-500">선택된 슬라이드 전용</p>
+                <p className="text-xs text-zinc-500">선택된 슬라이드 전용</p>
               </div>
               <button
                 type="button"
@@ -2038,7 +2034,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
               {selectedSlide === "cover" && (
                 <>
                   <section className="space-y-2 border-b border-zinc-100 pb-4">
-                    <p className="text-[11px] font-black tracking-wider text-zinc-500 uppercase">
+                    <p className="text-xs font-black tracking-wider text-zinc-500 uppercase">
                       표지 QR 옵션
                     </p>
                     <button
@@ -2057,17 +2053,17 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                       <span className="inline-flex items-center gap-1.5">
                         <QrCode className="h-3.5 w-3.5" /> 표지에 QR 코드 표시
                       </span>
-                      <span className="font-mono text-[11px]">
+                      <span className="font-mono text-xs">
                         {cover.showQr !== false ? "ON" : "OFF"}
                       </span>
                     </button>
                   </section>
 
                   <section className="space-y-2 border-b border-zinc-100 pb-4">
-                    <p className="text-[11px] font-black tracking-wider text-zinc-500 uppercase">
+                    <p className="text-xs font-black tracking-wider text-zinc-500 uppercase">
                       전체 컬러 템플릿
                     </p>
-                    <p className="text-[11px] text-zinc-500">
+                    <p className="text-xs text-zinc-500">
                       여기서 한 번 설정하면 모든 슬라이드에 적용됩니다.
                     </p>
                     <div className="grid grid-cols-2 gap-1.5">
@@ -2080,7 +2076,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                             setCover(next);
                             void persistDeck({ cover: next });
                           }}
-                          className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-[11px] font-bold transition ${
+                          className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 text-left text-xs font-bold transition ${
                             cover.theme === t.id
                               ? "border-zinc-900 bg-zinc-900 text-white"
                               : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
@@ -2107,7 +2103,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                   </section>
 
                   <section className="space-y-2">
-                    <p className="text-[11px] font-black tracking-wider text-zinc-500 uppercase">
+                    <p className="text-xs font-black tracking-wider text-zinc-500 uppercase">
                       전체 폰트 설정
                     </p>
                     <div className="space-y-1.5">
@@ -2129,7 +2125,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                         >
                           <span className="text-xs font-black">{f.label}</span>
                           <span
-                            className={`text-[10px] ${
+                            className={`text-xs ${
                               (cover.font ?? "gmarket") === f.id ? "text-zinc-300" : "text-zinc-500"
                             }`}
                           >
@@ -2145,7 +2141,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
               {/* 2. QR 참가 현황 슬라이드 전용 설정 */}
               {selectedSlide === "qr-lobby" && (
                 <section className="space-y-2">
-                  <p className="text-[11px] font-black tracking-wider text-zinc-500 uppercase">
+                  <p className="text-xs font-black tracking-wider text-zinc-500 uppercase">
                     슬라이드 노출
                   </p>
                   <button
@@ -2162,7 +2158,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                     }`}
                   >
                     <span>QR 참가 현황 슬라이드</span>
-                    <span className="font-mono text-[11px]">{qrLobby.enabled ? "ON" : "OFF"}</span>
+                    <span className="font-mono text-xs">{qrLobby.enabled ? "ON" : "OFF"}</span>
                   </button>
                 </section>
               )}
@@ -2170,7 +2166,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
               {/* 3. 팀명 정하기 슬라이드 전용 설정 */}
               {activeIsTeamNaming && (
                 <section className="space-y-2.5">
-                  <p className="text-[11px] font-black tracking-wider text-zinc-500 uppercase">
+                  <p className="text-xs font-black tracking-wider text-zinc-500 uppercase">
                     팀 구성 관리 ({room.teams.length}팀)
                   </p>
                   <Button
@@ -2195,7 +2191,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
               {/* 4. PPT 슬라이드 전용 설정 */}
               {activeIsPpt && activePptSlide && (
                 <section className="space-y-2">
-                  <p className="text-[11px] font-black tracking-wider text-zinc-500 uppercase">
+                  <p className="text-xs font-black tracking-wider text-zinc-500 uppercase">
                     PPT 슬라이드 안내
                   </p>
                   <p className="text-xs leading-relaxed text-zinc-500">
@@ -2209,7 +2205,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
               {activeGameId && activeGameConfig && activeQuestion && (
                 <>
                   <section className="space-y-2 border-b border-zinc-100 pb-4">
-                    <p className="text-[11px] font-black tracking-wider text-zinc-500 uppercase">
+                    <p className="text-xs font-black tracking-wider text-zinc-500 uppercase">
                       문제 수 프리셋
                     </p>
                     <div className="grid grid-cols-4 gap-1.5">
@@ -2231,7 +2227,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                   </section>
 
                   <section className="space-y-2 border-b border-zinc-100 pb-4">
-                    <p className="text-[11px] font-black tracking-wider text-zinc-500 uppercase">
+                    <p className="text-xs font-black tracking-wider text-zinc-500 uppercase">
                       정답 배점 (
                       {selectedQuestionIdx === "intro" ? "1번 문제" : `${numericQIdx + 1}번 문제`})
                     </p>
@@ -2282,10 +2278,10 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                   </section>
 
                   <section className="space-y-2">
-                    <p className="text-[11px] font-black tracking-wider text-zinc-500 uppercase">
+                    <p className="text-xs font-black tracking-wider text-zinc-500 uppercase">
                       오답 감점 설정
                     </p>
-                    <p className="text-[11px] text-zinc-500">
+                    <p className="text-xs text-zinc-500">
                       버저를 누르고 틀렸을 때 팀 점수를 깎을지 설정합니다.
                     </p>
                     <div className="grid grid-cols-3 gap-1.5">
@@ -2308,7 +2304,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                             setCustomGames(nextGames);
                             void persistDeck({ customGames: nextGames });
                           }}
-                          className={`rounded-md border py-1.5 text-[11px] font-bold transition ${
+                          className={`rounded-md border py-1.5 text-xs font-bold transition ${
                             (activeGameConfig.wrongPenalty ?? 0) === opt.val
                               ? "border-zinc-900 bg-zinc-900 text-white"
                               : "border-zinc-200 bg-white text-zinc-700 hover:bg-zinc-50"
@@ -2325,7 +2321,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
               {/* 6. 마지막 평점 남기기 슬라이드 전용 설정 */}
               {selectedSlide === "review" && (
                 <section className="space-y-3">
-                  <p className="text-[11px] font-black tracking-wider text-zinc-500 uppercase">
+                  <p className="text-xs font-black tracking-wider text-zinc-500 uppercase">
                     엔딩 평점 옵션
                   </p>
                   <button
@@ -2342,9 +2338,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                     }`}
                   >
                     <span>엔딩 평점 슬라이드</span>
-                    <span className="font-mono text-[11px]">
-                      {reviewSlide.enabled ? "ON" : "OFF"}
-                    </span>
+                    <span className="font-mono text-xs">{reviewSlide.enabled ? "ON" : "OFF"}</span>
                   </button>
                 </section>
               )}
@@ -2416,7 +2410,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                     <h4 className="text-xs font-black tracking-wider text-zinc-500 uppercase">
                       프레젠테이션 슬라이드 (PPT)
                     </h4>
-                    <span className="text-[11px] text-zinc-400">4종 템플릿</span>
+                    <span className="text-xs text-zinc-400">4종 템플릿</span>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
                     {/* 팀명 정하기 인터랙티브 슬라이드 카드 */}
@@ -2435,7 +2429,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                         <p className="text-xs font-black text-zinc-950 group-hover:text-[#FF5E2B]">
                           팀명 정하기 슬라이드
                         </p>
-                        <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-zinc-500">
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">
                           현장에서 팀 이름을 직접 입력하거나 랜덤 추천으로 정합니다.
                         </p>
                       </div>
@@ -2462,7 +2456,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                             <p className="text-xs font-black text-zinc-950 group-hover:text-[#FF5E2B]">
                               {tpl.label}
                             </p>
-                            <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-zinc-500">
+                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">
                               {tpl.description}
                             </p>
                           </div>
@@ -2481,7 +2475,7 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                         ? "레크레이션 게임 슬라이드"
                         : (GAME_CATEGORIES.find((c) => c.id === addModalTab)?.label ?? "게임")}
                     </h4>
-                    <span className="text-[11px] text-zinc-400">기본 프리셋 문제 자동 포함</span>
+                    <span className="text-xs text-zinc-400">기본 프리셋 문제 자동 포함</span>
                   </div>
                   <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {RECREATION_GAMES.filter(
@@ -2500,10 +2494,10 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                         >
                           <div className="relative w-full">
                             <GameThumbnail gameId={game.id} alt={`${game.title} 미리보기`} />
-                            <span className="absolute left-2 top-2 rounded bg-black/75 px-2 py-0.5 text-[10px] font-bold text-white">
+                            <span className="absolute left-2 top-2 rounded bg-black/75 px-2 py-0.5 text-xs font-bold text-white">
                               {catLabel}
                             </span>
-                            <span className="absolute right-2 bottom-2 rounded bg-black/75 px-2 py-0.5 font-mono text-[10px] font-bold text-white">
+                            <span className="absolute right-2 bottom-2 rounded bg-black/75 px-2 py-0.5 font-mono text-xs font-bold text-white">
                               기본 {presetCount}문제
                             </span>
                           </div>
@@ -2512,11 +2506,11 @@ export function RoomSetupView({ roomCode }: { roomCode: string }) {
                               <p className="text-sm font-black text-zinc-950 group-hover:text-[#FF5E2B]">
                                 {game.title}
                               </p>
-                              <span className="shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-semibold text-zinc-600">
+                              <span className="shrink-0 rounded bg-zinc-100 px-1.5 py-0.5 text-xs font-semibold text-zinc-600">
                                 {game.mode === "qr" ? "QR 참여" : "MC 진행"}
                               </span>
                             </div>
-                            <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-zinc-500">
+                            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-500">
                               {game.description}
                             </p>
                           </div>
