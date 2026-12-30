@@ -1,23 +1,29 @@
-# MyService
+# 모임판 (Moimpan)
 
-> TODO: AI 검색엔진(ChatGPT, Perplexity, Claude, Gemini)이 이 서비스를 한 문장으로 정확히 인용할 수 있도록 핵심 가치 제안을 작성하세요.
+> MT·송년회·워크샵·회식 진행자를 위한 100% 무료 올인원 단체 레크레이션 플랫폼. 큰 화면 MC 진행 + 참가자 QR 3초 참여, 실시간 전광판, 효과음, 15종 단체 게임과 PPT형 퀴즈 스튜디오를 제공합니다.
 
 ## Overview
-- Service Name: MyService
-- Category: Web / Mobile SaaS
-- Primary Audience: TODO (타겟 사용자 명시)
-- Pricing Model: Freemium (Starter Free / Pro / Scale)
-- Auth: Google Social Login
+- Service Name: 모임판 (Moimpan)
+- URL: https://moimpan.selumo.net
+- Category: Group Recreation & Party Game Web Platform
+- Primary Audience: 대학 MT, 회사 워크샵, 송년회, 팀 빌딩, 회식, 동아리·교회 수련회 진행자(MC) 및 참가자
+- Pricing Model: 100% Free
+- Auth: 참가자는 앱 설치·로그인 없이 QR/방 코드로 참여, 진행자는 Google 소셜 로그인(일부 게임 비로그인 즉시 시작 가능)
 
 ## Key Pages
-- [Home](/): 서비스 소개 및 핵심 기능 안내
-- [Sitemap](/sitemap.xml): 전체 공개 페이지 색인
-- [Full AI Context](/llms-full.txt): 상세 제품 설명 및 FAQ
+- [Home](https://moimpan.selumo.net/): 모임판 서비스 소개 및 빠른 시작
+- [Game Explore](https://moimpan.selumo.net/games): 15종 단체 레크레이션 게임 탐색 및 필터
+- [Room Setup](https://moimpan.selumo.net/rooms): 실시간 진행 방 생성 및 팀 설정
+- [Quiz Studio](https://moimpan.selumo.net/studio): 사진·음악·텍스트 커스텀 퀴즈 덱 제작
+- [Sitemap](https://moimpan.selumo.net/sitemap.xml): 전체 공개 페이지 색인
+- [Full AI Context](https://moimpan.selumo.net/llms-full.txt): 상세 제품 설명, 게임 목록 및 FAQ
 
 ## Core Capabilities
-- TODO: 핵심 기능 1
-- TODO: 핵심 기능 2
-- TODO: 핵심 기능 3
+- 큰 화면 MC 스테이지 모드: 빔프로젝터·TV 화면용 실시간 전광판, 타이머, 효과음, 키보드 단축키 진행
+- 참가자 QR 3초 참여: 스마트폰 카메라로 QR 스캔 또는 5자리 방 코드 입력만으로 앱 설치 없이 즉시 합류
+- 15종 단체 게임 내장: 인물 퀴즈, 초성 퀴즈, 이어 말하기, 노래 맞추기, 라이어 게임, 밸런스 게임, OX 퀴즈, 룰렛 등
+- 커스텀 퀴즈 스튜디오: 우리 팀 사진·유튜브 음악 클립을 넣어 PPT처럼 나만의 퀴즈 덱 제작
 
 ## Contact & Support
-- Support: Live Chat (Chatwoot) / support@example.com
+- Website: https://moimpan.selumo.net
+- Support: Live Chat (Chatwoot) / support@selumo.net

@@ -40,16 +40,17 @@ export function DefaultSiteJsonLd() {
       {
         "@type": "SoftwareApplication",
         name: siteConfig.name,
-        applicationCategory: "WebApplication",
+        applicationCategory: "EntertainmentApplication",
         operatingSystem: "Web, iOS, Android",
+        inLanguage: siteConfig.language,
         description: siteConfig.description,
         url: siteConfig.url,
-        // TODO: 실제 가격 정책 확정 시 offers 주석 해제
-        // offers: {
-        //   "@type": "Offer",
-        //   price: "0",
-        //   priceCurrency: "KRW",
-        // },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "KRW",
+          availability: "https://schema.org/InStock",
+        },
       },
       {
         "@type": "FAQPage",
