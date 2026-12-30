@@ -463,7 +463,7 @@ export function PartifulHomeView({
             scaleOnHover={1.01}
             className="relative mx-auto w-full max-w-[390px]"
           >
-            <div className="relative h-[450px] w-full overflow-hidden rounded-2xl bg-neutral-900 shadow-[0_24px_60px_rgba(0,0,0,0.75)] sm:h-[480px]">
+            <div className="group relative h-[450px] w-full overflow-hidden rounded-2xl bg-neutral-900 shadow-[0_24px_60px_rgba(0,0,0,0.75)] sm:h-[480px]">
               <img
                 src="/images/hero-recreation.jpg"
                 alt="모임판으로 진행 중인 단체 레크레이션 현장"
@@ -508,17 +508,10 @@ export function PartifulHomeView({
                     3초면 끝남 여기 들어와
                   </div>
 
-                  {/* 리치 링크 프리뷰 카드 (클릭 시 방 입장 모달) */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCodeError(null);
-                      onClearJoinError?.();
-                      setJoinModalOpen(true);
-                    }}
+                  {/* 리치 링크 프리뷰 카드 (사진 카드 전체가 게임 탐색 링크) */}
+                  <div
                     data-side="right"
-                    aria-label="방 코드로 입장하기"
-                    className="motion-bubble-in group w-[238px] cursor-pointer overflow-hidden rounded-2xl bg-white text-left text-[#09090b] shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
+                    className="motion-bubble-in w-[238px] overflow-hidden rounded-2xl bg-white text-left text-[#09090b] shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
                     style={{ animationDelay: "2600ms" }}
                   >
                     {/* 무대 화면처럼 QR과 방 코드를 보여 주는 미리보기 */}
@@ -547,9 +540,16 @@ export function PartifulHomeView({
                         입장
                       </span>
                     </div>
-                  </button>
+                  </div>
                 </div>
               </div>
+
+              {/* 채팅 카드 어디를 눌러도 게임 탐색으로 이동 */}
+              <Link
+                href="/games"
+                aria-label="게임 탐색으로 이동"
+                className="absolute inset-0 z-10 rounded-2xl"
+              />
             </div>
           </TiltedCard>
         </main>
